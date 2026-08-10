@@ -62,8 +62,8 @@ echo [1/3] Maven package...
 call "%MVN_EXE%" -q -DskipTests package
 if errorlevel 1 exit /b 1
 
-if not exist "target\netty-socks5-proxy.jar" (
-    echo [ERROR] target\netty-socks5-proxy.jar missing.
+if not exist "target\netty-socks5-proxy-1.0.0.jar" (
+    echo [ERROR] target\netty-socks5-proxy-1.0.0.jar missing.
     exit /b 1
 )
 
@@ -71,14 +71,14 @@ set "JPKG_IN=dist\jpackage-input"
 set "JPKG_OUT=dist\installer"
 if exist "%JPKG_OUT%" rmdir /s /q "%JPKG_OUT%"
 mkdir "%JPKG_IN%" 2>nul
-copy /Y "target\netty-socks5-proxy.jar" "%JPKG_IN%\" >nul
+copy /Y "target\netty-socks5-proxy-1.0.0.jar" "%JPKG_IN%\" >nul
 
 echo [2/3] jpackage --type exe ^(WiX-based installer^)...
 "%JAVA_HOME%\bin\jpackage.exe" ^
   --type exe ^
   --input "%JPKG_IN%" ^
   --name NettySocks5Proxy ^
-  --main-jar netty-socks5-proxy.jar ^
+  --main-jar netty-socks5-proxy-1.0.0.jar ^
   --main-class com.nettyproxy.socks5.Socks5Proxy ^
   --dest "%JPKG_OUT%" ^
   --app-version 1.0.0 ^

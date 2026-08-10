@@ -16,10 +16,10 @@ echo Example: set "MVN_CMD=C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.4\plu
 exit /b 1
 
 :mvn_ok
-echo Building netty-socks5-proxy...
+echo Building netty-socks5-proxy-1.0.0...
 call "%MVN_EXE%" -q -DskipTests package
 if errorlevel 1 exit /b 1
 
 echo.
-echo OK: target\netty-socks5-proxy.jar
+echo OK: target\netty-socks5-proxy-1.0.0.jar
 exit /b 0

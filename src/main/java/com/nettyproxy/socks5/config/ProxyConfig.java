@@ -1,4 +1,4 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.config;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -125,7 +125,7 @@ public final class ProxyConfig {
 
     public static void printHelp() {
         System.out.println("""
-                SOCKS5 proxy (Netty) — TCP CONNECT only; no UDP ASSOCIATE or BIND.
+                SOCKS5 proxy (Netty) — TCP CONNECT + UDP ASSOCIATE (RFC 1928); BIND not supported.
 
                 Usage: java -jar ... [options]
 

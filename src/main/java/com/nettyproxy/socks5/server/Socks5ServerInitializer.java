@@ -1,16 +1,17 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.server;
 
+import com.nettyproxy.socks5.config.ProxyConfig;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.handler.codec.socksx.v5.Socks5InitialRequestDecoder;
 import io.netty.handler.codec.socksx.v5.Socks5ServerEncoder;
 import io.netty.handler.timeout.ReadTimeoutHandler;
 
-final class Socks5ServerInitializer extends ChannelInitializer<SocketChannel> {
+public final class Socks5ServerInitializer extends ChannelInitializer<SocketChannel> {
 
     private final ProxyConfig config;
 
-    Socks5ServerInitializer(ProxyConfig config) {
+    public Socks5ServerInitializer(ProxyConfig config) {
         this.config = config;
     }
 

@@ -1,5 +1,8 @@
 package com.nettyproxy.socks5;
 
+import com.nettyproxy.socks5.config.HelpRequestedException;
+import com.nettyproxy.socks5.config.ProxyConfig;
+import com.nettyproxy.socks5.server.Socks5ServerInitializer;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelOption;

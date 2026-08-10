@@ -1,4 +1,4 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.config;
 
 import org.junit.jupiter.api.Test;
 

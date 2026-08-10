@@ -6,9 +6,9 @@
 
     <groupId>com.nettyproxy</groupId>
     <artifactId>netty-socks5-proxy</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>Netty SOCKS5 proxy</name>
-    <description>SOCKS5 TCP proxy built with Netty</description>
+    <description>SOCKS5 TCP/UDP proxy built with Netty</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -31,8 +31,8 @@
     </dependencies>
 
     <build>
-        <!-- Stable artifact name for scripts and jpackage (no version suffix) -->
-        <finalName>netty-socks5-proxy</finalName>
+        <!-- netty-socks5-proxy-1.0.0.jar -->
+        <finalName>${project.artifactId}-${project.version}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

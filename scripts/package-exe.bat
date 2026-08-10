@@ -30,22 +30,23 @@ echo [1/3] Maven package...
 call "%MVN_EXE%" -q -DskipTests package
 if errorlevel 1 exit /b 1
 
-if not exist "target\netty-socks5-proxy.jar" (
-    echo [ERROR] target\netty-socks5-proxy.jar missing. Check pom finalName / shade plugin.
+if not exist "target\netty-socks5-proxy-1.0.0.jar" (
+    echo [ERROR] target\netty-socks5-proxy-1.0.0.jar missing. Check pom finalName / shade plugin.
     exit /b 1
 )
 
 set "JPKG_IN=dist\jpackage-input"
 if exist "dist\NettySocks5Proxy" rmdir /s /q "dist\NettySocks5Proxy"
-mkdir "%JPKG_IN%" 2>nul
-copy /Y "target\netty-socks5-proxy.jar" "%JPKG_IN%\" >nul
+if exist "%JPKG_IN%" rmdir /s /q "%JPKG_IN%"
+mkdir "%JPKG_IN%"
+copy /Y "target\netty-socks5-proxy-1.0.0.jar" "%JPKG_IN%\" >nul
 
 echo [2/3] jpackage app-image ^(bundled runtime + .exe^)...
 "%JAVA_HOME%\bin\jpackage.exe" ^
   --type app-image ^
   --input "%JPKG_IN%" ^
   --name NettySocks5Proxy ^
-  --main-jar netty-socks5-proxy.jar ^
+  --main-jar netty-socks5-proxy-1.0.0.jar ^
   --main-class com.nettyproxy.socks5.Socks5Proxy ^
   --dest dist ^
   --app-version 1.0.0 ^

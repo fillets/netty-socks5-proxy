@@ -1,5 +1,6 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.tcp;
 
+import com.nettyproxy.socks5.util.ProxyUtils;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;

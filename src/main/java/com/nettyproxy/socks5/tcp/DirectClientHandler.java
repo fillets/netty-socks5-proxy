@@ -1,4 +1,4 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.tcp;
 
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;

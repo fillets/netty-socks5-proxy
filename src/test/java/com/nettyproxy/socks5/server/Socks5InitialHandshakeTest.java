@@ -1,5 +1,6 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.server;
 
+import com.nettyproxy.socks5.config.ProxyConfig;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;

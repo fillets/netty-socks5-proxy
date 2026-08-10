@@ -1,5 +1,7 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.tcp;
 
+import com.nettyproxy.socks5.config.ProxyConfig;
+import com.nettyproxy.socks5.util.ProxyUtils;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.*;
 import io.netty.channel.socket.nio.NioSocketChannel;
@@ -9,12 +11,12 @@ import io.netty.util.concurrent.Promise;
 
 import java.net.*;
 
-final class Socks5ConnectHandler extends SimpleChannelInboundHandler<Socks5CommandRequest> {
+public final class Socks5ConnectHandler extends SimpleChannelInboundHandler<Socks5CommandRequest> {
 
     private final ProxyConfig config;
     private final Bootstrap bootstrap = new Bootstrap();
 
-    Socks5ConnectHandler(ProxyConfig config) {
+    public Socks5ConnectHandler(ProxyConfig config) {
         this.config = config;
     }
 

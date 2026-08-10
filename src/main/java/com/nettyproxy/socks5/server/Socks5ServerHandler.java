@@ -1,5 +1,9 @@
-package com.nettyproxy.socks5;
+package com.nettyproxy.socks5.server;
 
+import com.nettyproxy.socks5.config.ProxyConfig;
+import com.nettyproxy.socks5.tcp.Socks5ConnectHandler;
+import com.nettyproxy.socks5.udp.Socks5UdpAssociateHandler;
+import com.nettyproxy.socks5.util.ProxyUtils;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.socksx.SocksMessage;
@@ -70,6 +74,12 @@ final class Socks5ServerHandler extends SimpleChannelInboundHandler<SocksMessage
     private void handleCommand(ChannelHandlerContext ctx, Socks5CommandRequest request) {
         if (request.type() == Socks5CommandType.CONNECT) {
             ctx.pipeline().addLast(new Socks5ConnectHandler(config));
+            ctx.pipeline().remove(this);
+            ctx.fireChannelRead(request);
+            return;
+        }
+        if (request.type() == Socks5CommandType.UDP_ASSOCIATE) {
+            ctx.pipeline().addLast(new Socks5UdpAssociateHandler(config));
             ctx.pipeline().remove(this);
             ctx.fireChannelRead(request);
             return;
